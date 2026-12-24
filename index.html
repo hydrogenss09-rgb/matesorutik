@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <link rel="icon" href="data:,">
+  <title>Matesorutik — Matematik Düellosu</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101322;
+      --panel: #191d31;
+      --panel-light: #20253c;
+      --text: #f5f6ff;
+      --muted: #a6abc2;
+      --purple: #a994ff;
+      --pink: #ff8cb8;
+      --green: #83e6ba;
+      --red: #ff8290;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 8%, #42366c55, transparent 34rem),
+        radial-gradient(ellipse at 92% 90%, #693c6250, transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app { width: min(1120px, 100% - 36px); margin: 0 auto; padding: 30px 0 46px; }
+    .brand { display: flex; align-items: center; gap: 13px; margin-bottom: 36px; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px;
+      color: #171329; font-size: 25px; font-weight: 900;
+      background: linear-gradient(145deg, #b9a9ff, #ff9ec8);
+      box-shadow: 0 8px 28px #b390ff35;
+    }
+    .brand-name { font-size: 19px; font-weight: 850; letter-spacing: -.5px; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .screen { animation: appear .35s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .hero { text-align: center; max-width: 710px; margin: 0 auto 28px; }
+    .eyebrow { color: var(--purple); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { margin: 10px 0 12px; font-size: clamp(35px, 7vw, 58px); line-height: 1.04; letter-spacing: -2.5px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .setup-card, .game-card, .result-card {
+      border: 1px solid #ffffff12; background: #191d31eF;
+      border-radius: 24px; box-shadow: 0 22px 70px #05071155;
+    }
+    .setup-card { max-width: 760px; padding: clamp(20px, 5vw, 34px); margin: auto; }
+    .section-title { margin: 0 0 15px; font-size: 15px; font-weight: 750; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mode-option {
+      min-height: 103px; padding: 17px; border-radius: 16px; border: 1px solid #ffffff17;
+      background: var(--panel-light); text-align: left; cursor: pointer; transition: .2s ease;
+    }
+    .mode-option:hover { transform: translateY(-2px); border-color: #a994ff88; }
+    .mode-option.selected { border-color: var(--purple); background: #5d4d9640; box-shadow: inset 0 0 0 1px #a994ff55; }
+    .mode-icon { font-size: 24px; display: block; margin-bottom: 8px; }
+    .mode-label { display: block; font-size: 15px; font-weight: 800; }
+    .mode-detail { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .time-setting { margin: 27px 0 24px; }
+    .time-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .time-value { color: var(--purple); font-size: 15px; font-weight: 800; }
+    input[type="range"] { width: 100%; accent-color: #ae9aff; margin: 16px 0 7px; cursor: pointer; }
+    .range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .question-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 0 0 25px; }
+    .fact { padding: 8px 12px; color: #c7c9da; background: #ffffff0c; border-radius: 99px; font-size: 12px; }
+    .primary, .secondary {
+      min-height: 49px; border: 0; border-radius: 13px; padding: 0 22px;
+      font-weight: 850; cursor: pointer; transition: transform .16s, filter .16s;
+    }
+    .primary { color: #171329; background: linear-gradient(100deg, #b6a5ff, #ff9fc8); }
+    .primary:hover, .secondary:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .start-button { display: block; width: 100%; font-size: 15px; }
+    .secondary { color: var(--text); background: #ffffff12; border: 1px solid #ffffff16; }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .game-top .secondary { min-height: 40px; padding: 0 14px; font-size: 12px; }
+    .progress-copy { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .progress-copy strong { color: var(--text); }
+    .progress-track { height: 6px; border-radius: 99px; background: #ffffff12; overflow: hidden; margin-bottom: 17px; }
+    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--pink)); transition: width .25s ease; }
+    .game-card { padding: clamp(18px, 4vw, 30px); }
+    .question-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { border-radius: 99px; padding: 7px 10px; font-size: 11px; font-weight: 750; background: #ffffff10; color: #d4d5e3; }
+    .tag.category { color: #cabdff; background: #a994ff20; }
+    .tag.easy { color: #8fe9bf; background: #83e6ba18; }
+    .tag.medium { color: #ffd18b; background: #ffc56718; }
+    .tag.hard { color: #ff9eaf; background: #ff829018; }
+    .timer { min-width: 77px; text-align: center; border: 1px solid #ffffff19; background: #ffffff0a; border-radius: 14px; padding: 9px 12px; }
+    .timer-number { font-size: 23px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .timer-label { margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+    .timer.warning { color: var(--red); border-color: #ff829066; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 5px #ff829014; } }
+    .question-text { margin: 0 auto 25px; max-width: 850px; text-align: center; font-size: clamp(22px, 4vw, 34px); font-weight: 800; line-height: 1.35; letter-spacing: -.7px; }
+    .player-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .player-panel { min-width: 0; background: #11152588; border: 1px solid #ffffff10; border-radius: 17px; padding: 17px; }
+    .player-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .player-name { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 850; }
+    .player-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 12px #a994ff; }
+    .player-panel.player-two .player-dot { background: var(--pink); box-shadow: 0 0 12px #ff8cb8; }
+    .score { color: var(--muted); font-size: 12px; }
+    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .answer {
+      min-height: 53px; padding: 9px 11px; border: 1px solid #ffffff14; border-radius: 12px;
+      background: #ffffff08; text-align: left; cursor: pointer; font-size: 13px; font-weight: 700;
+      transition: .16s ease;
+    }
+    .answer:hover:not(:disabled) { border-color: #a994ff88; background: #a994ff16; transform: translateY(-1px); }
+    .answer:disabled { cursor: default; }
+    .answer .letter { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 7px; background: #ffffff10; color: var(--muted); font-size: 10px; }
+    .answer.correct { border-color: #83e6ba99; background: #83e6ba20; color: #a8f3d0; }
+    .answer.wrong { border-color: #ff829099; background: #ff829018; color: #ffacb6; }
+    .player-status { min-height: 18px; margin-top: 10px; color: var(--muted); font-size: 11px; }
+    .feedback { margin: 18px 0 0; text-align: center; min-height: 21px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .feedback.good { color: var(--green); }
+    .feedback.bad { color: var(--red); }
+    .next-row { display: flex; justify-content: center; margin-top: 15px; }
+    .next-row[hidden] { display: none; }
+    .result-card { max-width: 680px; margin: auto; padding: clamp(24px, 5vw, 42px); text-align: center; }
+    .result-icon { font-size: 53px; }
+    .result-card h2 { font-size: 32px; margin: 12px 0 8px; }
+    .result-card p { color: var(--muted); margin: 0 0 22px; }
+    .result-scores { display: flex; justify-content: center; gap: 12px; margin-bottom: 26px; }
+    .result-score { min-width: 125px; padding: 15px; border: 1px solid #ffffff14; border-radius: 15px; background: #ffffff08; }
+    .result-score strong { display: block; font-size: 26px; margin-top: 7px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 700px) {
+      .app { width: min(100% - 24px, 550px); padding-top: 20px; }
+      .brand { margin-bottom: 25px; }
+      .player-grid { grid-template-columns: 1fr; }
+      .game-top { align-items: flex-start; }
+      .question-head { align-items: flex-start; }
+      .timer { min-width: 65px; }
+    }
+    @media (max-width: 430px) {
+      .mode-grid { grid-template-columns: 1fr; }
+      .mode-option { min-height: 85px; }
+      .question-text { text-align: left; }
+      .answer { min-height: 49px; padding: 8px; font-size: 12px; }
+      .answer .letter { margin-right: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">π</div>
+      <div><div class="brand-name">matesorutik</div><div class="brand-sub">Matematik düellosu</div></div>
+    </header>
+
+    <section id="setupScreen" class="screen">
+      <div class="hero">
+        <div class="eyebrow">Hazır mısın?</div>
+        <h1>Bilgini konuştur.<br>Skorunu yükselt.</h1>
+        <p>Geometri ve işlem sorularında hızını dene. Tek başına oyna ya da arkadaşınla kapış!</p>
+      </div>
+      <div class="question-facts" aria-label="Oyun içeriği">
+        <span class="fact">50 özgün soru</span><span class="fact">20 kolay · 15 orta · 15 zor</span><span class="fact">4 şıklı cevaplar</span>
+      </div>
+      <div class="setup-card">
+        <h2 class="section-title">Oyun modu</h2>
+        <div class="mode-grid">
+          <button class="mode-option selected" data-mode="solo" type="button" aria-pressed="true">
+            <span class="mode-icon" aria-hidden="true">🧠</span><span class="mode-label">Tek oyuncu</span>
+            <span class="mode-detail">50 soruyu çöz, rekorunu kır</span>
+          </button>
+          <button class="mode-option" data-mode="duo" type="button" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">⚔️</span><span class="mode-label">2 kişilik düello</span>
+            <span class="mode-detail">Ekran ikiye bölünür, sorular aynı</span>
+          </button>
+        </div>
+        <div class="time-setting">
+          <div class="time-heading"><h2 class="section-title" style="margin:0">Soru başına süre</h2><span class="time-value"><span id="timeValue">30</span> saniye</span></div>
+          <label class="sr-only" for="timeRange">Soru başına süre, 5 ile 60 saniye</label>
+          <input id="timeRange" type="range" min="5" max="60" step="5" value="30">
+          <div class="range-labels"><span>5 sn</span><span>60 sn</span></div>
+        </div>
+        <button id="startButton" class="primary start-button" type="button">Oyuna Başla <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen" hidden>
+      <div class="game-top">
+        <div class="progress-copy">Soru <strong id="questionNumber">1</strong> / 50</div>
+        <button id="quitButton" class="secondary" type="button">Oyundan çık</button>
+      </div>
+      <div class="progress-track" aria-label="Oyun ilerlemesi"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="game-card">
+        <div class="question-head">
+          <div class="tags"><span id="categoryTag" class="tag category"></span><span id="difficultyTag" class="tag"></span></div>
+          <div id="timer" class="timer" role="timer" aria-live="off"><div id="timerNumber" class="timer-number">30</div><div class="timer-label">SANİYE</div></div>
+        </div>
+        <h2 id="questionText" class="question-text"></h2>
+        <div id="playerGrid" class="player-grid"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="nextRow" class="next-row" hidden><button id="nextButton" class="primary" type="button">Sonraki Soru <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" hidden>
+      <div class="result-card">
+        <div id="resultIcon" class="result-icon" aria-hidden="true">🏆</div>
+        <h2 id="resultTitle">Oyun tamamlandı!</h2>
+        <p id="resultMessage"></p>
+        <div id="resultScores" class="result-scores"></div>
+        <button id="playAgainButton" class="primary" type="button">Yeniden Oyna</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      { c:"Geometrik şekiller", d:"Kolay", q:"Üçgenin kaç kenarı vardır?", a:["2","3","4","5"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Karenin kaç köşesi vardır?", a:["3","4","5","6"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Çemberin köşesi var mıdır?", a:["1 köşesi vardır","2 köşesi vardır","Köşesi yoktur","4 köşesi vardır"], k:2 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Dikdörtgenin kaç kenarı vardır?", a:["3","4","5","6"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Beşgenin kaç kenarı vardır?", a:["4","5","6","7"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Altıgenin kaç köşesi vardır?", a:["5","6","7","8"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Hangi şeklin tüm kenarları eşittir?", a:["Daire","Kare","Üçgen","Dikdörtgen"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Bir karenin kaç simetri doğrusu vardır?", a:["2","3","4","5"], k:2 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Dik açının ölçüsü kaç derecedir?", a:["45°","90°","120°","180°"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Aşağıdakilerden hangisinin eğri bir sınırı vardır?", a:["Kare","Üçgen","Daire","Dikdörtgen"], k:2 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Eşkenar üçgenin kaç eşit kenarı bulunur?", a:["1","2","3","4"], k:2 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Bir küpün kaç yüzü vardır?", a:["4","6","8","12"], k:1 },
+      { c:"Geometrik şekiller", d:"Kolay", q:"Kürenin köşesi var mıdır?", a:["Yoktur","1","4","8"], k:0 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Bir üçgenin iç açılarının toplamı kaç derecedir?", a:["90°","180°","270°","360°"], k:1 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Uzun kenarı 8 cm, kısa kenarı 3 cm olan dikdörtgenin çevresi kaç cm'dir?", a:["11","22","24","30"], k:1 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Bir karenin bir kenarı 5 cm ise alanı kaç cm²'dir?", a:["10","20","25","30"], k:2 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Yarıçapı 4 cm olan çemberin çapı kaç cm'dir?", a:["2","4","8","16"], k:2 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Bir dikdörtgenin uzun kenarı 7 cm, kısa kenarı 4 cm ise alanı kaç cm²'dir?", a:["11","22","28","32"], k:2 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Beşgenin iç açılarının toplamı kaç derecedir?", a:["360°","450°","540°","720°"], k:2 },
+      { c:"Geometrik şekiller", d:"Orta", q:"Bir dik açının yarısı kaç derecedir?", a:["30°","45°","60°","90°"], k:1 },
+      { c:"Geometrik şekiller", d:"Zor", q:"Bir düzgün altıgenin bir iç açısı kaç derecedir?", a:["90°","108°","120°","135°"], k:2 },
+      { c:"Geometrik şekiller", d:"Zor", q:"Yarıçapı 3 cm olan dairenin alanı kaç cm²'dir? (π = 3 al)", a:["9","18","27","36"], k:2 },
+      { c:"Geometrik şekiller", d:"Zor", q:"Bir üçgenin açıları 2x, 3x ve 4x ise en büyük açı kaç derecedir?", a:["40°","60°","80°","90°"], k:2 },
+      { c:"Geometrik şekiller", d:"Zor", q:"Kenar uzunlukları 3, 4 ve 5 cm olan dik üçgenin çevresi kaç cm'dir?", a:["9","12","15","20"], k:2 },
+      { c:"Geometrik şekiller", d:"Zor", q:"Bir karenin çevresi 36 cm ise alanı kaç cm²'dir?", a:["36","64","81","100"], k:2 },
+
+      { c:"Çarpma ve bölme", d:"Kolay", q:"6 × 4 işleminin sonucu kaçtır?", a:["20","24","28","32"], k:1 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"35 ÷ 5 işleminin sonucu kaçtır?", a:["5","6","7","8"], k:2 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"8 × 3 işleminin sonucu kaçtır?", a:["21","24","27","32"], k:1 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"42 ÷ 6 işleminin sonucu kaçtır?", a:["6","7","8","9"], k:1 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"9 × 5 işleminin sonucu kaçtır?", a:["40","45","50","54"], k:1 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"56 ÷ 8 işleminin sonucu kaçtır?", a:["6","7","8","9"], k:1 },
+      { c:"Çarpma ve bölme", d:"Kolay", q:"7 × 7 işleminin sonucu kaçtır?", a:["42","48","49","56"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"12 × 8 işleminin sonucu kaçtır?", a:["86","92","96","108"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"144 ÷ 12 işleminin sonucu kaçtır?", a:["10","11","12","14"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"15 × 6 işleminin sonucu kaçtır?", a:["75","80","90","95"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"225 ÷ 15 işleminin sonucu kaçtır?", a:["12","14","15","18"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"24 × 6 işleminin sonucu kaçtır?", a:["124","134","144","154"], k:2 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"432 ÷ 8 işleminin sonucu kaçtır?", a:["52","54","56","58"], k:1 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"Bir kutuda 18 kalem var. 7 kutuda toplam kaç kalem vardır?", a:["116","126","136","146"], k:1 },
+      { c:"Çarpma ve bölme", d:"Orta", q:"360 ÷ 9 işleminin sonucu kaçtır?", a:["30","35","40","45"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"125 × 16 işleminin sonucu kaçtır?", a:["1.500","1.750","2.000","2.250"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"2.016 ÷ 24 işleminin sonucu kaçtır?", a:["74","84","94","104"], k:1 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"48 × 35 işleminin sonucu kaçtır?", a:["1.580","1.620","1.680","1.720"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"3.456 ÷ 32 işleminin sonucu kaçtır?", a:["98","108","118","128"], k:1 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"75 × 48 işleminin sonucu kaçtır?", a:["3.400","3.500","3.600","3.800"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"5.040 ÷ 56 işleminin sonucu kaçtır?", a:["80","85","90","95"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"Bir depoda 24 rafın her birinde 36 kitap var. 6 eşit kutuya bölünürse her kutuya kaç kitap düşer?", a:["124","134","144","154"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"864 ÷ 18 işleminin sonucu kaçtır?", a:["42","46","48","52"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"125 × 72 işleminin sonucu kaçtır?", a:["8.000","8.500","9.000","9.500"], k:2 },
+      { c:"Çarpma ve bölme", d:"Zor", q:"7.392 ÷ 28 işleminin sonucu kaçtır?", a:["254","264","274","284"], k:1 }
+    ];
+
+    const setupScreen = document.getElementById("setupScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const timeRange = document.getElementById("timeRange");
+    const modeButtons = [...document.querySelectorAll(".mode-option")];
+    let mode = "solo";
+    let duration = 30;
+    let deck = [];
+    let questionIndex = 0;
+    let scores = [0, 0];
+    let selected = [];
+    let locked = false;
+    let deadline = 0;
+    let timerInterval = null;
+    const names = ["Oyuncu 1", "Oyuncu 2"];
+
+    modeButtons.forEach(button => button.addEventListener("click", () => {
+      mode = button.dataset.mode;
+      modeButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("selected", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+    }));
+    timeRange.addEventListener("input", () => {
+      duration = Number(timeRange.value);
+      document.getElementById("timeValue").textContent = duration;
+    });
+    document.getElementById("startButton").addEventListener("click", startGame);
+    document.getElementById("quitButton").addEventListener("click", returnToSetup);
+    document.getElementById("nextButton").addEventListener("click", nextQuestion);
+    document.getElementById("playAgainButton").addEventListener("click", returnToSetup);
+
+    function shuffled(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      duration = Number(timeRange.value);
+      deck = shuffled(questions);
+      questionIndex = 0;
+      scores = [0, 0];
+      setupScreen.hidden = true;
+      resultScreen.hidden = true;
+      gameScreen.hidden = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      locked = false;
+      selected = [null, null];
+      const item = deck[questionIndex];
+      document.getElementById("questionNumber").textContent = questionIndex + 1;
+      document.getElementById("progressFill").style.width = `${questionIndex / deck.length * 100}%`;
+      document.getElementById("categoryTag").textContent = item.c;
+      const difficultyTag = document.getElementById("difficultyTag");
+      difficultyTag.textContent = item.d;
+      difficultyTag.className = `tag ${item.d === "Kolay" ? "easy" : item.d === "Orta" ? "medium" : "hard"}`;
+      document.getElementById("questionText").textContent = item.q;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("feedback").className = "feedback";
+      document.getElementById("nextRow").hidden = true;
+      document.getElementById("playerGrid").innerHTML = "";
+
+      for (let player = 0; player < (mode === "duo" ? 2 : 1); player++) {
+        const panel = document.createElement("section");
+        panel.className = `player-panel${player === 1 ? " player-two" : ""}`;
+        panel.setAttribute("aria-label", `${names[player]} cevap alanı`);
+        const heading = document.createElement("div");
+        heading.className = "player-heading";
+        heading.innerHTML = `<span class="player-name"><span class="player-dot" aria-hidden="true"></span>${names[player]}</span><span class="score">Puan: <strong>${scores[player]}</strong></span>`;
+        const answers = document.createElement("div");
+        answers.className = "answer-grid";
+        item.a.forEach((answer, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer";
+          button.dataset.player = player;
+          button.dataset.answer = index;
+          button.innerHTML = `<span class="letter">${"ABCD"[index]}</span>${answer}`;
+          button.addEventListener("click", () => chooseAnswer(player, index));
+          answers.append(button);
+        });
+        const status = document.createElement("div");
+        status.className = "player-status";
+        status.id = `playerStatus${player}`;
+        panel.append(heading, answers, status);
+        document.getElementById("playerGrid").append(panel);
+      }
+      updateTimer(duration);
+      deadline = Date.now() + duration * 1000;
+      timerInterval = setInterval(tick, 150);
+    }
+
+    function chooseAnswer(player, answerIndex) {
+      if (locked || selected[player] !== null) return;
+      selected[player] = answerIndex;
+      const buttons = [...document.querySelectorAll(`.answer[data-player="${player}"]`)];
+      buttons.forEach(button => { button.disabled = true; });
+      const selectedButton = buttons[answerIndex];
+      selectedButton.classList.add(answerIndex === deck[questionIndex].k ? "correct" : "wrong");
+      if (answerIndex === deck[questionIndex].k) scores[player]++;
+      document.getElementById(`playerStatus${player}`).textContent =
+        answerIndex === deck[questionIndex].k ? "Doğru cevap! ✨" : "Cevap kaydedildi";
+
+      if (mode === "solo" || selected[0] !== null && selected[1] !== null) settleQuestion(false);
+    }
+
+    function tick() {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      updateTimer(remaining);
+      if (remaining === 0) settleQuestion(true);
+    }
+
+    function updateTimer(value) {
+      document.getElementById("timerNumber").textContent = value;
+      document.getElementById("timer").classList.toggle("warning", value <= 10);
+    }
+
+    function settleQuestion(timedOut) {
+      if (locked) return;
+      locked = true;
+      clearInterval(timerInterval);
+      const correct = deck[questionIndex].k;
+      document.querySelectorAll(".answer").forEach(button => {
+        button.disabled = true;
+        if (Number(button.dataset.answer) === correct) button.classList.add("correct");
+      });
+      const feedback = document.getElementById("feedback");
+      if (timedOut) {
+        feedback.textContent = "Süre doldu! Doğru cevap yeşil renkle gösterildi.";
+        feedback.classList.add("bad");
+        for (let player = 0; player < (mode === "duo" ? 2 : 1); player++) {
+          if (selected[player] === null) document.getElementById(`playerStatus${player}`).textContent = "Süre doldu";
+        }
+      } else if (mode === "duo") {
+        feedback.textContent = "İki oyuncu da cevapladı! Sonraki soruya geçebilirsiniz.";
+        feedback.classList.add("good");
+      } else {
+        const isCorrect = selected[0] === correct;
+        feedback.textContent = isCorrect ? "Harika, doğru cevap! 🎉" : "Bu kez olmadı. Doğru cevap yeşil renkle gösterildi.";
+        feedback.classList.add(isCorrect ? "good" : "bad");
+      }
+      document.querySelectorAll(".score").forEach((score, index) => {
+        score.innerHTML = `Puan: <strong>${scores[index]}</strong>`;
+      });
+      document.getElementById("nextButton").textContent = questionIndex === deck.length - 1 ? "Sonuçları Gör" : "Sonraki Soru →";
+      document.getElementById("nextRow").hidden = false;
+    }
+
+    function nextQuestion() {
+      if (!locked) return;
+      questionIndex++;
+      if (questionIndex >= deck.length) showResults();
+      else renderQuestion();
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      gameScreen.hidden = true;
+      resultScreen.hidden = false;
+      document.getElementById("progressFill").style.width = "100%";
+      const title = document.getElementById("resultTitle");
+      const message = document.getElementById("resultMessage");
+      const scoresBox = document.getElementById("resultScores");
+      scoresBox.innerHTML = "";
+      if (mode === "duo") {
+        const winner = scores[0] === scores[1] ? null : scores[0] > scores[1] ? 0 : 1;
+        title.textContent = winner === null ? "Berabere!" : `${names[winner]} kazandı!`;
+        message.textContent = winner === null ? "Harika bir düelloydu; ikiniz de aynı puanı aldınız." : "Tebrikler! Düellonun galibi belli oldu.";
+        document.getElementById("resultIcon").textContent = winner === null ? "🤝" : "🏆";
+        names.forEach((name, index) => {
+          const card = document.createElement("div");
+          card.className = "result-score";
+          card.innerHTML = `${name}<strong>${scores[index]} / 50</strong>`;
+          scoresBox.append(card);
+        });
+      } else {
+        title.textContent = "Oyun tamamlandı!";
+        message.textContent = `50 sorudan ${scores[0]} tanesini doğru cevapladın.`;
+        document.getElementById("resultIcon").textContent = scores[0] >= 40 ? "🏆" : scores[0] >= 25 ? "⭐" : "💪";
+        const card = document.createElement("div");
+        card.className = "result-score";
+        card.innerHTML = `Doğru cevap<strong>${scores[0]} / 50</strong>`;
+        scoresBox.append(card);
+      }
+    }
+
+    function returnToSetup() {
+      clearInterval(timerInterval);
+      gameScreen.hidden = true;
+      resultScreen.hidden = true;
+      setupScreen.hidden = false;
+    }
+  </script>
+</body>
+</html>
